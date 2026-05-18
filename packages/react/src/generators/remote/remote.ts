@@ -1,4 +1,5 @@
 import { ensureRootProjectName } from '@nx/devkit/internal';
+import { isTypedLintingEnabled } from '@nx/eslint/src/generators/utils/eslint-file';
 import {
   addDependenciesToPackageJson,
   formatFiles,
@@ -247,7 +248,7 @@ export async function remoteGenerator(host: Tree, schema: Schema) {
       updateProjectConfiguration(host, options.projectName, projectConfig);
     }
   }
-  if (!options.setParserOptionsProject) {
+  if (!isTypedLintingEnabled(options)) {
     host.delete(
       joinPathFragments(options.appProjectRoot, 'tsconfig.lint.json')
     );
