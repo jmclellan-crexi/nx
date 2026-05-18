@@ -13,6 +13,7 @@ import {
   addOverrideToLintConfig,
   addPredefinedConfigToFlatLintConfig,
   isEslintConfigSupported,
+  isTypedLintingEnabled,
 } from '@nx/eslint/src/generators/utils/eslint-file';
 import { useFlatConfig } from '@nx/eslint/src/utils/flat-config';
 
@@ -29,8 +30,7 @@ export async function addLinting(host: Tree, options: NormalizedSchema) {
       joinPathFragments(options.e2eProjectRoot, 'tsconfig.app.json'),
     ],
     skipFormat: true,
-    enableTypedLinting: options.enableTypedLinting,
-    setParserOptionsProject: options.setParserOptionsProject,
+    enableTypedLinting: isTypedLintingEnabled(options),
     addPlugin: options.addPlugin,
   });
   tasks.push(lintTask);

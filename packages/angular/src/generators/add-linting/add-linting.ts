@@ -18,6 +18,7 @@ import {
   detectTypedLintingShape,
   findEslintFile,
   isEslintConfigSupported,
+  isTypedLintingEnabled,
   replaceOverridesInLintConfig,
 } from '@nx/eslint/src/generators/utils/eslint-file';
 import { addAngularEsLintDependencies } from './lib/add-angular-eslint-dependencies';
@@ -39,8 +40,7 @@ export async function addLintingGenerator(
       joinPathFragments(options.projectRoot, 'tsconfig.app.json'),
     ],
     unitTestRunner: options.unitTestRunner,
-    enableTypedLinting: options.enableTypedLinting,
-    setParserOptionsProject: options.setParserOptionsProject,
+    enableTypedLinting: isTypedLintingEnabled(options),
     skipFormat: true,
     rootProject: rootProject,
     addPlugin: options.addPlugin ?? false,
