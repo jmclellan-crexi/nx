@@ -31,8 +31,11 @@ export const jasmineMarblesVersion = '^0.9.2';
 
 export const vitestVersion = '^4.0.8';
 export const jsdomVersion = '^27.1.0';
-// @angular/build uses rolldown which injects @oxc-project/runtime helpers
-// at transform time but doesn't declare it as a dependency
+// `@analogjs/vite-plugin-angular` (used on the vitest-analog path) makes
+// Vite's `optimizeDeps` pre-bundle `@angular/*` via rolldown, whose oxc
+// transformer emits helpers as external `@oxc-project/runtime/helpers/*`
+// imports. Nothing upstream declares it in a way that's resolvable from
+// the consumer's workspace, so we add it explicitly to user projects.
 export const oxcProjectRuntimeVersion = '^0.115.0';
 
 export const jsoncEslintParserVersion = '^2.1.0';
