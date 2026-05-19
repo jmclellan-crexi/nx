@@ -21,7 +21,6 @@ import { isRelativePath } from '../utils/fileutils';
 import { findMatchingProjects } from '../utils/find-matching-projects';
 import { isGlobPattern } from '../utils/globs';
 import { joinPathFragments } from '../utils/path';
-import { serializeOverridesIntoCommandLine } from '../utils/serialize-overrides-into-command-line';
 import { splitTargetFromNodes } from '../utils/split-target';
 import { workspaceRoot } from '../utils/workspace-root';
 import { isTuiEnabled } from './is-tui-enabled';
@@ -656,11 +655,6 @@ function longRunningTask(task: Task) {
     t === 'dev' ||
     t === 'start'
   );
-}
-
-// TODO: vsavkin remove when nx-cloud doesn't depend on it
-export function unparse(options: Object): string[] {
-  return serializeOverridesIntoCommandLine(options);
 }
 
 export function createTaskId(
