@@ -1,0 +1,23 @@
+packages/nx/src/command-line/release/utils/shared.ts
+  s_2afb3ac0c88022::t_36c6d8416ef6d6 492-496,502-504,506,509,514-517
+packages/nx/src/command-line/release/utils/shared.spec.ts
+  s_2afb3ac0c88022::t_7a15a6396b5bb2 1350-1359,1362-1389,1392-1406
+  s_2afb3ac0c88022::t_1b3943e13851b6 1412-1413,1422
+  s_2afb3ac0c88022::t_cda05ac0dc2b2c 1334-1335,1339-1340,1346-1347,1360-1361,1390-1391
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.11",
+  "base_commit_sha": "cebcde921c32346f4ea4e5755bfa94d8ab056d6b",
+  "prompts": {},
+  "sessions": {
+    "s_2afb3ac0c88022": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eb55e0ef-02b8-4696-95cc-db4e294a79d0",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "Justin McLellan <jmclellan@beast.>"
+    }
+  }
+}
